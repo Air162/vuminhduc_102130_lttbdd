@@ -1,0 +1,9 @@
+<resources>
+    <color name="background">#F1F7F4</color>
+    <color name="panel">#FFFFFF</color>
+    <color name="primary">#237567</color>
+    <color name="text">#183A33</color>
+    <color name="muted">#516860</color>
+    <color name="on_dark">#FFFFFF</color>
+    <color name="panel_border">#D6E6DE</color>
+</resources>

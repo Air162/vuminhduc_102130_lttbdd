@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/background" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView style="@style/LabTitle" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Camera" />
+            <Button android:id="@+id/btnSensor" style="@style/LabButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cảm biến" />
+        </LinearLayout>
+        <TextView android:id="@+id/tvStatus" style="@style/LabLabel" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:text="Đang chuẩn bị camera…" />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="320dp"
+            android:background="@drawable/bg_viewfinder" android:clipToOutline="true">
+            <androidx.camera.view.PreviewView android:id="@+id/previewView"
+                android:layout_width="match_parent" android:layout_height="match_parent" />
+            <TextView android:id="@+id/tvLuma" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="top|end" android:layout_margin="10dp" android:padding="9dp"
+                android:background="#BE142D29" android:textColor="@color/on_dark" android:textSize="13sp" android:text="Luma: — / 255" android:visibility="gone" />
+            <Button android:id="@+id/btnPermission" style="@style/LabButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center" android:text="Cấp quyền camera" android:visibility="gone" />
+        </FrameLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="8dp">
+            <Button android:id="@+id/btnSwitch" style="@style/LabButton" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:text="Đổi camera" android:enabled="false" />
+            <Button android:id="@+id/btnTorch" style="@style/LabButton" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:text="Đèn flash" android:enabled="false" />
+        </LinearLayout>
+        <ImageButton android:id="@+id/btnCapture"
+            android:layout_width="76dp" android:layout_height="76dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp" android:layout_marginBottom="6dp"
+            android:background="@drawable/bg_shutter" android:src="@drawable/ic_shutter"
+            android:scaleType="center" android:padding="0dp"
+            android:contentDescription="Chụp ảnh" android:enabled="false" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:orientation="vertical" android:background="@drawable/bg_panel" android:padding="14dp">
+            <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchShake" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textColor="@color/text" android:textSize="16sp" android:text="Lắc để chụp" android:checked="true" />
+            <Button android:id="@+id/btnToggleReadouts" style="@style/LabButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Hiện thông số cảm biến" />
+            <TextView android:id="@+id/tvXyz" style="@style/LabValue" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="x: —    y: —    z: —" android:visibility="gone" />
+            <TextView android:id="@+id/tvForce" style="@style/LabLabel" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="Gia tốc: — g | Ngưỡng 2,5 g" android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:orientation="horizontal">
+            <Button android:id="@+id/btnQuick" style="@style/LabButton" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:text="Camera hệ thống" />
+            <Button android:id="@+id/btnOpenPhoto" style="@style/LabButton" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:enabled="false" android:text="Mở ảnh đã lưu" />
+        </LinearLayout>
+        <ImageView android:id="@+id/imgResult" android:layout_width="match_parent" android:layout_height="120dp"
+            android:scaleType="fitCenter" android:contentDescription="Ảnh thu nhỏ từ camera hệ thống" android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>
